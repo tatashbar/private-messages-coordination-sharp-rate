@@ -1,0 +1,43 @@
+$ python3 cyclic_random.py 40
+game  0: n=3 states=2 p=1/2 m=1 D=7/2 lift atoms=8 (empty 0, partial 0, full 8) | delta=1/2 L=197 labels=198 TV=0.2500 ok; delta=1/5 L=491 labels=492 TV=0.1000 ok; delta=1/20 L=1961 labels=1962 TV=0.0250 ok
+game  1: n=3 states=2 p=2/3 m=1 D=3 lift atoms=11 (empty 0, partial 0, full 11) | delta=1/2 L=109 labels=110 TV=0.1667 ok; delta=1/5 L=271 labels=272 TV=0.0667 ok; delta=1/20 L=1081 labels=1082 TV=0.0167 ok
+game  2: n=2 states=4 p=4/9 m=2 D=3 lift atoms=4 (empty 0, partial 0, full 4) | delta=1/2 L=21 labels=22 TV=0.2778 ok; delta=1/5 L=51 labels=52 TV=0.1111 ok; delta=1/20 L=203 labels=204 TV=0.0278 ok
+game  3: n=2 states=2 p=3/4 m=2 D=5/2 lift atoms=4 (empty 0, partial 1, full 3) | delta=1/2 L=9 labels=10 TV=0.1250 ok; delta=1/5 L=21 labels=22 TV=0.0500 ok; delta=1/20 L=84 labels=85 TV=0.0125 ok
+game  4: n=2 states=4 p=4/9 m=1 D=5/2 lift atoms=6 (empty 0, partial 0, full 6) | delta=1/2 L=57 labels=58 TV=0.2778 ok; delta=1/5 L=141 labels=142 TV=0.1111 ok; delta=1/20 L=563 labels=564 TV=0.0278 ok
+game  5: n=2 states=2 p=1/2 m=1 D=5/2 lift atoms=4 (empty 0, partial 0, full 4) | delta=1/2 L=51 labels=52 TV=0.2500 ok; delta=1/5 L=126 labels=127 TV=0.1000 ok; delta=1/20 L=501 labels=502 TV=0.0250 ok
+game  6: n=2 states=3 p=1/2 m=1 D=3 lift atoms=8 (empty 2, partial 4, full 2) | delta=1/2 L=73 labels=74 TV=0.1584 ok; delta=1/5 L=181 labels=182 TV=0.0634 ok; delta=1/20 L=721 labels=722 TV=0.0158 ok
+game  7: n=3 states=2 p=2/3 m=1 D=3 lift atoms=10 (empty 0, partial 0, full 10) | delta=1/2 L=109 labels=110 TV=0.1667 ok; delta=1/5 L=271 labels=272 TV=0.0667 ok; delta=1/20 L=1081 labels=1082 TV=0.0167 ok
+game  8: n=2 states=3 p=3/5 m=1 D=5/2 lift atoms=8 (empty 0, partial 2, full 6) | delta=1/2 L=42 labels=43 TV=0.1500 ok; delta=1/5 L=105 labels=106 TV=0.0600 ok; delta=1/20 L=417 labels=418 TV=0.0150 ok
+game  9: n=3 states=4 p=1/3 m=1 D=7/2 lift atoms=18 (empty 0, partial 0, full 18) | delta=1/2 L=295 labels=296 TV=0.3333 ok; delta=1/5 L=736 labels=737 TV=0.1333 ok; delta=1/20 L=2941 labels=2942 TV=0.0333 ok
+game 10: n=2 states=2 p=4/5 m=1 D=3 lift atoms=4 (empty 0, partial 1, full 3) | delta=1/2 L=46 labels=47 TV=0.0714 ok; delta=1/5 L=113 labels=114 TV=0.0286 ok; delta=1/20 L=451 labels=452 TV=0.0071 ok
+game 11: n=3 states=2 p=2/3 m=2 D=4 lift atoms=10 (empty 0, partial 0, full 10) | delta=1/2 L=49 labels=50 TV=0.1667 ok; delta=1/5 L=121 labels=122 TV=0.0667 ok; delta=1/20 L=481 labels=482 TV=0.0167 ok
+game 12: n=2 states=2 p=1/2 m=1 D=3 lift atoms=5 (empty 0, partial 2, full 3) | delta=1/2 L=73 labels=74 TV=0.2656 ok; delta=1/5 L=181 labels=182 TV=0.1062 ok; delta=1/20 L=721 labels=722 TV=0.0266 ok
+game 13: n=3 states=2 p=1/2 m=1 D=5/2 lift atoms=9 (empty 0, partial 0, full 9) | delta=1/2 L=101 labels=101 TV=0.0000 ok; delta=1/5 L=251 labels=251 TV=0.0000 ok; delta=1/20 L=1001 labels=1001 TV=0.0000 ok
+game 14: n=3 states=2 p=4/7 m=1 D=4 lift atoms=4 (empty 0, partial 0, full 4) | delta=1/2 L=225 labels=226 TV=0.2143 ok; delta=1/5 L=561 labels=562 TV=0.0857 ok; delta=1/20 L=2241 labels=2242 TV=0.0214 ok
+game 15: n=2 states=3 p=1/2 m=2 D=3 lift atoms=8 (empty 0, partial 2, full 6) | delta=1/2 L=19 labels=20 TV=0.2750 ok; delta=1/5 L=46 labels=47 TV=0.1100 ok; delta=1/20 L=181 labels=182 TV=0.0275 ok
+game 16: n=2 states=2 p=3/4 m=1 D=2 lift atoms=6 (empty 0, partial 2, full 4) | delta=1/2 L=22 labels=23 TV=0.1827 ok; delta=1/5 L=54 labels=55 TV=0.0731 ok; delta=1/20 L=214 labels=215 TV=0.0183 ok
+game 17: n=2 states=2 p=3/4 m=1 D=2 lift atoms=4 (empty 0, partial 0, full 4) | delta=1/2 L=22 labels=23 TV=0.1250 ok; delta=1/5 L=54 labels=55 TV=0.0500 ok; delta=1/20 L=214 labels=215 TV=0.0125 ok
+game 18: n=2 states=3 p=3/7 m=1 D=3 lift atoms=5 (empty 0, partial 0, full 5) | delta=1/2 L=85 labels=86 TV=0.2857 ok; delta=1/5 L=211 labels=212 TV=0.1143 ok; delta=1/20 L=841 labels=842 TV=0.0286 ok
+game 19: n=3 states=3 p=1/2 m=1 D=7/2 lift atoms=17 (empty 0, partial 0, full 17) | delta=1/2 L=197 labels=198 TV=0.2500 ok; delta=1/5 L=491 labels=492 TV=0.1000 ok; delta=1/20 L=1961 labels=1962 TV=0.0250 ok
+game 20: n=2 states=3 p=3/8 m=1 D=3 lift atoms=6 (empty 0, partial 0, full 6) | delta=1/2 L=97 labels=98 TV=0.3125 ok; delta=1/5 L=241 labels=242 TV=0.1250 ok; delta=1/20 L=961 labels=962 TV=0.0312 ok
+game 21: n=2 states=4 p=4/9 m=1 D=2 lift atoms=8 (empty 0, partial 0, full 8) | delta=1/2 L=37 labels=38 TV=0.2778 ok; delta=1/5 L=91 labels=92 TV=0.1111 ok; delta=1/20 L=361 labels=362 TV=0.0278 ok
+game 22: n=2 states=2 p=1/2 m=1 D=3 lift atoms=3 (empty 0, partial 0, full 3) | delta=1/2 L=73 labels=74 TV=0.2500 ok; delta=1/5 L=181 labels=182 TV=0.1000 ok; delta=1/20 L=721 labels=722 TV=0.0250 ok
+game 23: n=3 states=2 p=3/5 m=2 D=9/2 lift atoms=8 (empty 0, partial 0, full 8) | delta=1/2 L=68 labels=69 TV=0.2000 ok; delta=1/5 L=169 labels=170 TV=0.0800 ok; delta=1/20 L=676 labels=677 TV=0.0200 ok
+game 24: n=3 states=3 p=1/2 m=1 D=7/2 lift atoms=8 (empty 0, partial 0, full 8) | delta=1/2 L=197 labels=198 TV=0.2500 ok; delta=1/5 L=491 labels=492 TV=0.1000 ok; delta=1/20 L=1961 labels=1962 TV=0.0250 ok
+game 25: n=3 states=4 p=1/3 m=1 D=19/6 lift atoms=12 (empty 0, partial 0, full 12) | delta=1/2 L=241 labels=242 TV=0.2083 ok; delta=1/5 L=602 labels=603 TV=0.0833 ok; delta=1/20 L=2407 labels=2408 TV=0.0208 ok
+game 26: n=2 states=2 p=3/4 m=1 D=5/2 lift atoms=4 (empty 0, partial 0, full 4) | delta=1/2 L=34 labels=35 TV=0.1250 ok; delta=1/5 L=84 labels=85 TV=0.0500 ok; delta=1/20 L=334 labels=335 TV=0.0125 ok
+game 27: n=2 states=4 p=1/3 m=2 D=3 lift atoms=11 (empty 0, partial 3, full 8) | delta=1/2 L=28 labels=29 TV=0.3333 ok; delta=1/5 L=68 labels=69 TV=0.1333 ok; delta=1/20 L=271 labels=272 TV=0.0333 ok
+game 28: n=2 states=3 p=1/2 m=1 D=5/2 lift atoms=9 (empty 0, partial 3, full 6) | delta=1/2 L=51 labels=52 TV=0.2794 ok; delta=1/5 L=126 labels=127 TV=0.1118 ok; delta=1/20 L=501 labels=502 TV=0.0279 ok
+game 29: n=2 states=4 p=2/5 m=1 D=2 lift atoms=11 (empty 0, partial 4, full 7) | delta=1/2 L=41 labels=42 TV=0.1649 ok; delta=1/5 L=101 labels=102 TV=0.0660 ok; delta=1/20 L=401 labels=402 TV=0.0165 ok
+game 30: n=3 states=4 p=4/11 m=1 D=3 lift atoms=8 (empty 4, partial 4, full 0) | delta=1/2 L=199 labels=200 TV=0.3544 ok; delta=1/5 L=496 labels=497 TV=0.1418 ok; delta=1/20 L=1981 labels=1982 TV=0.0354 ok
+game 31: n=2 states=2 p=2/3 m=1 D=2 lift atoms=4 (empty 0, partial 0, full 4) | delta=1/2 L=25 labels=26 TV=0.1667 ok; delta=1/5 L=61 labels=62 TV=0.0667 ok; delta=1/20 L=241 labels=242 TV=0.0167 ok
+game 32: n=3 states=3 p=2/3 m=1 D=4 lift atoms=12 (empty 0, partial 0, full 12) | delta=1/2 L=193 labels=194 TV=0.1667 ok; delta=1/5 L=481 labels=482 TV=0.0667 ok; delta=1/20 L=1921 labels=1922 TV=0.0167 ok
+game 33: n=3 states=3 p=4/9 m=2 D=9/2 lift atoms=16 (empty 0, partial 0, full 16) | delta=1/2 L=92 labels=93 TV=0.2778 ok; delta=1/5 L=228 labels=229 TV=0.1111 ok; delta=1/20 L=912 labels=913 TV=0.0278 ok
+game 34: n=3 states=4 p=3/7 m=1 D=9/2 lift atoms=21 (empty 0, partial 7, full 14) | delta=1/2 L=379 labels=380 TV=0.3259 ok; delta=1/5 L=946 labels=947 TV=0.1304 ok; delta=1/20 L=3781 labels=3782 TV=0.0326 ok
+game 35: n=3 states=4 p=4/9 m=2 D=9/2 lift atoms=19 (empty 0, partial 0, full 19) | delta=1/2 L=92 labels=93 TV=0.2778 ok; delta=1/5 L=228 labels=229 TV=0.1111 ok; delta=1/20 L=912 labels=913 TV=0.0278 ok
+game 36: n=3 states=3 p=1/2 m=1 D=5/2 lift atoms=13 (empty 0, partial 0, full 13) | delta=1/2 L=101 labels=102 TV=0.2500 ok; delta=1/5 L=251 labels=252 TV=0.1000 ok; delta=1/20 L=1001 labels=1002 TV=0.0250 ok
+game 37: n=3 states=3 p=2/3 m=2 D=3 lift atoms=14 (empty 0, partial 0, full 14) | delta=1/2 L=28 labels=29 TV=0.1667 ok; delta=1/5 L=68 labels=69 TV=0.0667 ok; delta=1/20 L=271 labels=272 TV=0.0167 ok
+game 38: n=3 states=4 p=1/2 m=1 D=9/2 lift atoms=19 (empty 0, partial 0, full 19) | delta=1/2 L=325 labels=326 TV=0.2500 ok; delta=1/5 L=811 labels=812 TV=0.1000 ok; delta=1/20 L=3241 labels=3242 TV=0.0250 ok
+game 39: n=2 states=3 p=3/7 m=1 D=3 lift atoms=6 (empty 3, partial 3, full 0) | delta=1/2 L=85 labels=86 TV=0.2865 ok; delta=1/5 L=211 labels=212 TV=0.1146 ok; delta=1/20 L=841 labels=842 TV=0.0286 ok
+games 40, deltas 1/2, 1/5, 1/20; failures 0; time 353.5 s
+ALL CHECKS PASSED

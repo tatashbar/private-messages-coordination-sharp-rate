@@ -1,0 +1,16 @@
+$ python3 lower_bound_lp.py
+scipy floating cross-check: on
+prior(G,C,B)=(1/4,1/4,1/2) cold=1 rho=1/2 K=2: least error 1/2, formula 1/2, EQUAL; attained: True; charts 19, realised 5; best chart h=(0, 0) order=; 1.8s
+prior(G,C,B)=(1/4,1/4,1/2) cold=1 rho=1/2 K=3: least error 2/13, formula 2/13, EQUAL; attained: False; charts 69, realised 19; best chart h=(2, 2) order=0101; 27.6s
+prior(G,C,B)=(1/4,1/4,1/2) cold=1 rho=1/2 K=4: least error 8/61, formula 8/61, EQUAL; attained: False; charts 251, realised 69; best chart h=(3, 3) order=010101; 138.0s
+prior(G,C,B)=(1/4,1/4,1/2) cold=1 rho=1 K=2: least error 1/2, formula 1/2, EQUAL; attained: True; charts 19, realised 7; best chart h=(0, 0) order=; 0.8s
+prior(G,C,B)=(1/4,1/4,1/2) cold=1 rho=1 K=3: least error 1/10, formula 1/10, EQUAL; attained: False; charts 69, realised 37; best chart h=(2, 2) order=0101; 16.4s
+prior(G,C,B)=(1/4,1/4,1/2) cold=1 rho=1 K=4: least error 1/18, formula 1/18, EQUAL; attained: False; charts 251, realised 161; best chart h=(3, 3) order=010101; 153.9s
+prior(G,C,B)=(1/4,1/4,1/2) cold=1 rho=2 K=2: least error 1/2, formula 1/2, EQUAL; attained: True; charts 19, realised 11; best chart h=(0, 0) order=; 1.1s
+prior(G,C,B)=(1/4,1/4,1/2) cold=1 rho=2 K=3: least error 1/20, formula 1/20, EQUAL; attained: False; charts 69, realised 57; best chart h=(2, 2) order=0101; 25.6s
+prior(G,C,B)=(1/4,1/4,1/2) cold=1 rho=2 K=4: least error 1/92, formula 1/92, EQUAL; attained: False; charts 251, realised 235; best chart h=(3, 3) order=010101; 240.8s
+prior(G,C,B)=(1/3,1/3,1/3) cold=2 rho=2 K=2: least error 1/3, formula 1/3, EQUAL; attained: True; charts 19, realised 9; best chart h=(0, 0) order=; 1.0s
+prior(G,C,B)=(1/3,1/3,1/3) cold=2 rho=2 K=3: least error 1/30, formula 1/30, EQUAL; attained: False; charts 69, realised 43; best chart h=(2, 2) order=0101; 16.0s
+prior(G,C,B)=(1/3,1/3,1/3) cold=2 rho=2 K=4: least error 1/138, formula 1/138, EQUAL; attained: False; charts 251, realised 173; best chart h=(3, 3) order=010101; 139.5s
+time 819.3 s
+ALL EQUAL TO FORMULA

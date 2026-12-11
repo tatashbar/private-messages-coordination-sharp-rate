@@ -1,0 +1,16 @@
+$ python3 path_frontier.py
+path constructions checked: 120 (K=3..12, rho in 1/4,1/2,1,3/2,2,3, two priors)
+  all: unique equilibrium, 2K-2 adopting types in path order, K types per player, error = s > q/Psi
+  largest s/(q/Psi) over all cases: 1.00002025
+closed forms: rho=1 gives 1/[2(4K-7)]; q=1/3, rho=2 gives 1/[3(3*2^(2K-4)-2)]; tau form of Psi: K=3..40 exact
+  rho=1/4: e_K decreases to (1-rho)/4=3/16; (e_40-lim)/(e_39-lim)=0.062500 (rho^2=0.062500)
+  rho=1/2: e_K decreases to (1-rho)/4=1/8; (e_40-lim)/(e_39-lim)=0.250000 (rho^2=0.250000)
+  rho=3/4: e_K decreases to (1-rho)/4=1/16; (e_40-lim)/(e_39-lim)=0.562500 (rho^2=0.562500)
+  rho=3/2: e_40/e_39=0.444444 (rho^-2=0.444444)
+  rho=2: e_40/e_39=0.250000 (rho^-2=0.250000)
+  rho=3: e_40/e_39=0.111111 (rho^-2=0.111111)
+margin: best min conditional sequential margin over B-order splits = (rho-1)/2 (grid of 1001 splits, rho in 1,5/4,3/2,2)
+unconditional example: largest equilibrium adopts [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)] (pooled low types are indifferent when both high: B 1/4 * rho - C 1/4 = 0; the text claims only the smallest equilibrium here)
+unconditional example (rho=1, K=3): smallest-equilibrium action law 11:1/2, 00:1/2 exactly; state-action error 1/2
+time 5.2 s
+ALL CHECKS PASSED

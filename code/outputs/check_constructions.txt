@@ -1,0 +1,7 @@
+$ python3 check_constructions.py
+Path and true least-equilibrium checks: 100
+Unconditional control: exact half high, state/action target not exact
+cyclic 2 1 1/3 26 1/4
+cyclic 3 1 1/3 50 1/4
+tent 2 2 1/4 103 3/16
+tent 3 3/2 1/2 90 3/8

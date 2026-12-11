@@ -1,0 +1,326 @@
+\documentclass[11pt]{article}
+% private_messages.tex -- "How Many Private Messages Does Coordination Require? A Sharp Rate for Implementation in the Smallest Equilibrium".
+% pdflatex only, three passes.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={How Many Private Messages Does Coordination Require? A Sharp Rate for Implementation in the Smallest Equilibrium},pdfauthor={Tohid Atashbar}]{hyperref}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\TV}{\operatorname{TV}}
+
+\title{How Many Private Messages Does Coordination Require?\\ A Sharp Rate for Implementation in the Smallest Equilibrium}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 11 December 2026}
+
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We study the number of private signal values needed to approximate a target distribution of states and actions when players select the smallest equilibrium. In any fixed finite binary-action supermodular game with a positive-probability dominance state, a target in the closure of implementable outcomes can be approximated within total variation $\varepsilon$ using $O(1/\varepsilon)$ messages per player. The rate is sharp: a fixed two-player, three-state game requires $\Omega(1/\varepsilon)$. For that family we compute the exact error infimum at every alphabet size. A single payoff parameter changes the rate from a positive limiting error, to inverse alphabet size, to geometric convergence. The upper bound is a finite, cyclic form of a construction of Morris, Oyama, and Takahashi (2024). The lower bound applies to arbitrary correlated private signals by accounting for incentives across cuts in the order in which types adopt.
+\end{abstract}
+
+\noindent\textbf{Keywords:} information design; smallest equilibrium; binary-action supermodular games; sequential obedience; finite signal structures; higher-order beliefs.
+
+\noindent\textbf{JEL codes:} C72, D82, D83.
+
+\section{Introduction}
+Suppose a designer wants doctors, investors, or other decision makers to take an action only in specified circumstances. Players' willingness to act depends in part on who else will act. The designer can send private, correlated messages, but two information structures that induce the same beliefs about the state may induce different beliefs about what others will do. In a coordination game, those higher-order beliefs can determine whether players move away from the low-action equilibrium.
+
+Morris, Oyama, and Takahashi \cite{mot} characterize the outcomes that a designer can approach in the smallest equilibrium of binary-action supermodular games. Their characterization uses an ordering of players' moves and is not a bound on the number of signal values. The number matters: a finite structure that achieves a desired accuracy may still require many distinct messages. We ask how rapidly the alphabet must grow as the desired outcome becomes more precise.
+
+Our first result is a bound uniform over target outcomes for a fixed game and prior. If a state of positive probability makes adoption strictly dominant for every player, at most $C/\varepsilon$ values per player suffice for any target in the closure. The constant depends on payoffs, the prior, and the number of players, but not on the target. We give a finite, cyclic form of the construction of Morris, Oyama, and Takahashi, in which only the first few levels need extra messages from the dominance state. Later levels see the intended distribution of predecessors, even when later-ranked players wrap around and appear earlier.
+
+Our second result shows that the rate cannot be improved. In one fixed rational game with two players and three states, the best error with $K\geq 3$ messages per player is $1/[2(4K-7)]$ as an infimum. That target asks for both players to adopt in the coordination state and neither to adopt in the other two states. A designer must use some of the latter states' probability to get the process started. Each level of the process can then carry only a bounded amount of coordination-state probability. A sequence of increasingly strict message requirements eventually needs proportionally more levels. Varying the gain from joining an adopter changes whether this probability can grow, remain constant, or shrink between levels.
+
+This is a result about reproducing the joint distribution of the state and the actions. It does not imply that optimizing every monotone designer objective requires the same number of messages. A designer who values only adoption, for example, may be indifferent to errors in some states. The lower bound compares information structures at a specified outcome, not at an unspecified optimal payoff.
+
+\section{Related literature}\label{sec:lit}
+\paragraph{Information design and equilibrium selection.}
+Bayes correlated equilibrium describes which outcomes can arise under some information structure and some equilibrium \cite{bm}. That question differs from implementation in the smallest equilibrium. Mathevet, Perego, and Taneva \cite{mpt} study information design with higher-order beliefs and give an investment example whose solution uses a small signal alphabet. Hoshino \cite{hoshino} studies persuasion when receivers' willingness to act depends on rivals' actions. Morris, Oyama, and Takahashi \cite{mot} use sequential obedience to characterize the closure of outcomes from smallest-equilibrium implementation. Their Section 6.5 states as open the question of the smallest number of types needed to implement a given outcome; they ask about exact implementation, and we study the approximation form of the question. Supplemental Appendix B.2.4 states that a finite version of their construction, with a uniform distribution of the offset, implements exactly an outcome that satisfies strict sequential obedience and their grain-of-dominance condition, with a number of types that depends on the prior of the dominance state, the degree of dominance and the slack; their Proposition B.5, which rests on Kajii and Morris \cite{km}, gives qualitative restrictions at a fixed type cap when the prior on the dominance state vanishes.
+
+Our upper bound is a finite form of their construction. In their proof of Theorem A.1(2) (their Appendix A.1.2) each listed player observes a random offset plus its rank in the list, omitted players observe a low type, and a small mass in the dominance state is placed on profiles in which all players observe the same label; in their proof of Theorem 1 (Appendix A.2.1 and footnote 32) the target is mixed with the outcome of full revelation. Theorem~\ref{thm:linear} uses both steps, and the tapered weights of Proposition~\ref{prop:tent} truncate their geometric offset weights. What is new here is the cyclic wrap of the labels, the explicit alphabet size $L$, the rate $1/\varepsilon$ with a constant that is uniform over the closure, and the matching lower bound with an exact frontier in a fixed game with a fixed prior.
+
+\paragraph{Contagion and finite signal schemes.}
+Kajii and Morris \cite{km} and Oyama and Takahashi \cite{ot} analyze how small payoff-relevant events can change behavior through higher-order beliefs. Li, Song, and Zhao \cite{lsz} solve the problem with at most $K$ signals exactly in a continuum-agent regime-change game: they characterize the unique optimal policy with at most $K$ signals and its limit as $K$ grows, by an accounting, step by step through the iterated elimination, of how credit from the dominance region is passed on, close in spirit to the cut argument here. Their model has a continuum of agents and a designer objective; ours has finitely many players and asks for the full law of states and actions. These results motivate studying the length of an activation order, but do not give a sharp worst-case rate for approximating full outcome laws in finite binary-action games. Our accounting argument puts a quantitative limit on the probability that one level can pass to the next, even when the designer chooses arbitrary correlated messages.
+
+\section{Model and ordered outcomes}
+There are $n\geq 2$ players, a finite set of states $\Theta$ with prior $\mu$, and binary actions $a_i\in\{0,1\}$. Let
+\[
+ d_i(a_{-i},\theta)=u_i(1,a_{-i},\theta)-u_i(0,a_{-i},\theta).
+\]
+Assume $d_i$ is nondecreasing in the action of every opponent. Call $g$ a dominance state if $\mu(g)>0$ and $d_i(0_{-i},g)>0$ for every $i$. In that state, adoption is strictly dominant. We assume such a state exists for the general upper bound.
+
+A signal scheme is a joint probability distribution on $\Theta\times\prod_i T_i$ with marginal $\mu$ on $\Theta$. Player $i$ privately observes $t_i$. The alphabet size is $\max_i |T_i|$ after deleting zero-probability types. There is no additional public signal excluded from this count. Any public information can be included in the observed type.
+
+Given a finite scheme, start from action zero for every type and activate a type whenever its unconditional gain numerator from adopting, evaluated at the currently active opponents, is strictly positive. Types indifferent at that point stay low. An activated type remains willing to adopt because of complementarity. This procedure stops at the smallest Bayes--Nash equilibrium: its terminal profile is an equilibrium, and any equilibrium, including a mixed one, must put probability one on each type activated by the procedure, as follows by induction. Thus any order of legal activations gives the same profile. Outcomes are laws $\nu$ on $\Theta\times\{0,1\}^n$ induced by this equilibrium. We use $\TV(\nu,\nu')=\tfrac12\sum_{\theta,a}|\nu(\theta,a)-\nu'(\theta,a)|$.
+
+An ordered outcome is a law on state and an ordered list $\gamma$ of distinct players. Membership in the list means eventual adoption; omitted players stay low. At an atom $(\theta,\gamma)$, let $P_i(\gamma)$ be the predecessors of an included player $i$, and let $A(\gamma)$ be the final set of adopters. The ordered law $\pi$ has \emph{weak sequential obedience} if
+\begin{equation}\label{eq:seq}
+ S_i(\pi):=\sum_{\theta,\gamma:i\in \gamma}
+       \pi(\theta,\gamma)d_i(1_{P_i(\gamma)},\theta)\ \geq 0,
+\end{equation}
+and \emph{low obedience} if
+\begin{equation}\label{eq:low}
+ \sum_{\theta,\gamma:i\notin\gamma}
+       \pi(\theta,\gamma)d_i(1_{A(\gamma)},\theta)\ \leq 0.
+\end{equation}
+Here the vector in each payoff expression refers to the opponents of $i$.
+
+Every limit of finite-scheme outcomes has an ordered lift with state marginal $\mu$ satisfying these two weak conditions. For each finite scheme, linearize its activation order, then in each realized tuple order only its eventual adopters accordingly. Equation~\eqref{eq:seq} follows by summing their strict activation inequalities, and \eqref{eq:low} by summing the final incentives of low types. The space of ordered laws is compact and the two inequalities are closed. These are the relevant ordered conditions behind the characterization in \cite{mot}. We prove sufficiency for approximation in the next section by a finite form of their construction, with an explicit alphabet bound.
+
+\section{A uniform bound on the number of messages}
+\begin{theorem}[Linear message bound]\label{thm:linear}
+Fix the game and prior, and assume a dominance state. For every target $\nu$ in the closure of smallest-equilibrium outcomes and $0<\varepsilon<1$, a finite scheme with at most $C/\varepsilon$ messages per player has smallest-equilibrium law $\nu_\varepsilon$ satisfying $\TV(\nu_\varepsilon,\nu)\le\varepsilon$. The constant $C$ does not depend on the target.
+\end{theorem}
+The scheme in the proof is a finite form of the construction in the proof of Theorem A.1(2) of Morris, Oyama, and Takahashi \cite[Appendix A.1.2]{mot}: labels are a random offset plus the rank in the list, omitted players get a low type, and a small mass in the dominance state on profiles with equal labels starts the activation. Their offset is geometric and unbounded; ours is uniform on $L$ values and wraps around cyclically, which keeps the alphabet finite with an explicit size. Their Supplement B.2.4 already notes that a uniform offset gives a finite version for an outcome with strict slack. Step~1 below, the mixture with full revelation, is the step of their proof of Theorem~1 (Appendix A.2.1, footnote 32); here it gives a slack that is uniform over the closure.
+
+\begin{proof}
+Let $\pi$ be an ordered lift of $\nu$ with state marginal $\mu$ satisfying
+\eqref{eq:seq} and \eqref{eq:low}; it exists by Section~3. Put
+\[
+ D=\max_{i,a_{-i},\theta}|d_i(a_{-i},\theta)|,\qquad
+ m=\min_i d_i(0_{-i},g)>0,\qquad p=\mu(g)>0 ,
+\]
+so that $m\le D$.
+
+\emph{Step 1: mixture.} As in the proof of Theorem~1 of \cite{mot}, we mix with full
+revelation. In each state $\theta$ activate players one at a time, each with strictly
+positive gain against the players already activated, until no remaining player has a
+strictly positive gain; let $\gamma_\theta$ be the resulting list and
+$\pi^R(\theta,\gamma_\theta)=\mu(\theta)$. Every term of $S_i(\pi^R)$ is positive, and
+$\gamma_g$ lists all players with $d_i(\cdot,g)\ge m$, so $S_i(\pi^R)\ge pm$ for every
+$i$. A player outside $\gamma_\theta$ has gain at most zero against $1_{A(\gamma_\theta)}$,
+so $\pi^R$ satisfies \eqref{eq:low}. Let $\delta=\varepsilon$ and
+$\pi_\delta=(1-\delta)\pi+\delta\pi^R$. Then $S_i(\pi_\delta)\ge\delta pm$ for every $i$,
+\eqref{eq:low} holds for $\pi_\delta$, and the projection of $\pi_\delta$ is within
+total variation $\delta$ of $\nu$.
+
+\emph{Step 2: reserved mass.} Let $s=\delta pm/(2D)\le\delta p/2\le
+\pi_\delta(g,\gamma_g)$ and let $\pi'$ be $\pi_\delta$ with mass $s$ removed from the atom
+$(g,\gamma_g)$. Since $d_i\le D$, $S_i(\pi')\ge\delta pm-sD=\delta pm/2$ for every $i$.
+The atom $(g,\gamma_g)$ omits nobody, so the sums in \eqref{eq:low} are the same for
+$\pi'$ and $\pi_\delta$.
+
+\emph{Step 3: the scheme.} Let $L=\lfloor D(n-1)/(sm)\rfloor+1$. Because
+$D(n-1)/(sm)=2D^2(n-1)/(\delta pm^2)>2(n-1)\ge n$, we have $L>n$. Messages are
+$1,\ldots,L$ and a low message $\infty$. On each atom $(\theta,\gamma)$ of $\pi'$ draw
+an offset $z$ uniformly from $\{0,\ldots,L-1\}$, send the player of rank $\ell$ in
+$\gamma$ the message $1+[(z+\ell-1)\bmod L]$ and every omitted player $\infty$. Split the
+mass $s$ equally among $n-1$ atoms in state $g$: on the $r$th one every player
+receives $r$, for $r=1,\ldots,n-1$. The state marginal is $\mu$ and each player has at
+most $L+1$ types.
+
+\emph{Step 4: numerical types adopt.} Let $A_i\le1$ be the $\pi'$-mass of atoms that list
+$i$. For such an atom the map from offsets to player $i$'s messages is a bijection onto
+$\{1,\ldots,L\}$, so each message $r$ of player $i$ carries mass $A_i/L$ from $\pi'$.
+We show by induction on $r$ that, once all types with messages below $r$ of all players
+are active, every type $(i,r)$ has a strictly positive gain numerator, whatever other
+types are active. If $r\le n-1$, the part from $\pi'$ is at least $-DA_i/L\ge-D/L$ and
+the $r$th atom in $g$ adds at least $sm/(n-1)>D/L$. If $r\ge n$, consider an atom that
+lists $i$ at rank $\ell$ and gives $i$ the message $r$; its offset is $z=r-\ell$. A
+predecessor of rank $\ell'<\ell$ holds the message $r-\ell+\ell'\in\{1,\ldots,r-1\}$ and is
+active by the induction hypothesis. Other active opponents, for instance a successor
+whose message wrapped around to $r+\ell'-\ell-L<r$, can only raise the gain. Hence the
+numerator is at least
+$L^{-1}\sum_{\theta,\gamma:i\in\gamma}\pi'(\theta,\gamma)d_i(1_{P_i(\gamma)},\theta)
+=S_i(\pi')/L>0$.
+
+\emph{Step 5: low types stay low.} As long as no type $\infty$ is active, the active
+opponents of an omitted player $i$ on an atom $(\theta,\gamma)$ form a subset of
+$A(\gamma)$, so the numerator of type $(i,\infty)$ is at most
+$\sum_{\theta,\gamma:i\notin\gamma}\pi'(\theta,\gamma)d_i(1_{A(\gamma)},\theta)\le0$ by
+Step~2. Hence no type $\infty$ is ever activated.
+
+\emph{Step 6: outcome and count.} In the smallest equilibrium exactly the numerical
+types adopt. On an atom of $\pi'$ the action profile is $1_{A(\gamma)}$, and on the
+$n-1$ atoms in $g$ all players adopt, as on the removed part of $(g,\gamma_g)$. The law
+is the projection of $\pi_\delta$, with error at most $\delta=\varepsilon$. The number of
+messages is $L+1\le 2D^2(n-1)/(\varepsilon pm^2)+2\le C/\varepsilon$ with
+$C=2D^2(n-1)/(pm^2)+2$.
+\end{proof}
+
+The construction is explicit once an ordered lift is given. Such a lift can be found by finite linear constraints with one variable for each state and ordered list. The proof used only that $\pi$ has state marginal $\mu$ and satisfies \eqref{eq:seq}
+and \eqref{eq:low}. Hence, when a dominance state exists, the closure of finite-scheme
+outcomes is exactly the set of projections of such ordered laws. Condition
+\eqref{eq:seq} is sequential obedience in the sense of \cite{mot}, and \eqref{eq:low}
+is the part of obedience that concerns action $0$; the part for action $1$ follows from
+\eqref{eq:seq} by monotonicity. This set is therefore the closure characterized in
+Theorem~1 of \cite{mot}, where type spaces may be countably infinite: finite and
+countable schemes have the same closure.
+
+\section{An exact frontier in a fixed game}\label{sec:exact}
+Take two players and three states, with $\mu(G)=\mu(C)=1/4$ and $\mu(B)=q=1/2$. In $G$ the gain from adopting is $1$ irrespective of the other player's action, and in $C$ it is $-1$. In $B$ the gain is $-1$ against low and $\rho>0$ against high. The target takes action $11$ in $B$ and $00$ in $G,C$. Set
+\[
+ \Psi_T(\rho)=1+(1+\rho)\sum_{j=0}^{T-3}\rho^j\quad(T\ge2),
+\]
+where an empty sum is zero. Let $e_K(\rho)$ be the infimum total variation error with at most $K$ messages per player.
+
+\begin{theorem}[Exact finite-alphabet error]\label{thm:exact}
+For every $\rho>0$,
+\[
+ e_1(\rho)=e_2(\rho)=\tfrac12,\qquad
+ e_K(\rho)=\frac{1}{2\Psi_{2K-2}(\rho)}\quad(K\ge3).
+\]
+The infimum is attained for $K=1,2$ but not for $K\ge3$.
+\end{theorem}
+\begin{proof}
+\textit{Lower bound.} 
+Write $e$ for the error of a scheme and $s$ for its mass in $G$ with at least one adopter. Since the target is deterministic conditional on state, $e$ is the probability of a wrong action profile. If $e<1/2$, there is some positive mass with both players low in $G$ or $C$; otherwise the failure mass in these two states alone would be $1/2$. Each player has at least one low type. List all adopting types in a legal activation order, of length $T\le2K-2$. If $T<2$, there is no state-$B$ mass with both players high, so $e\ge q$.
+
+For $1\le r\le T$ let $I_r$ be the mass in $B$ with both types among the first $r$ activating types, and let $F_r$ be the mass with exactly one in that prefix, including atoms whose other type never activates. Sum the strictly positive activation gain numerators for the first $r$ types. A state-$B$ atom internal to the prefix contributes $-1+\rho$: the earlier type faces low and the later faces high. A crossing atom contributes $-1$. State $C$ contributes nonpositively. State $G$ contributes at most $2s$, and at most $s$ for the first type. Thus
+\[
+ F_1<s,\qquad F_r<(\rho-1)I_r+2s\quad(2\le r\le T).
+\]
+In particular $s>0$. One type alone forms no pair, so $I_1=0$. An atom that becomes
+internal when the $(r+1)$st type activates was a crossing atom before, so
+$I_{r+1}\le I_r+F_r$. Hence $I_2\le F_1<s$ and $I_{r+1}<\rho I_r+2s$ for $2\le r<T$.
+Since $\Psi_2=1$ and $\Psi_{r+1}(\rho)=\rho\Psi_r(\rho)+2$ for $r\ge2$, induction gives
+$I_r<\Psi_r(\rho)s$ for $2\le r\le T$; only $\rho>0$ is used. The scheme errs on the mass
+$s$ in $G$ and on the mass $q-I_T\ge0$ in $B$ where not both players are high, so
+$e\ge s+q-I_T$ and in particular $s\le e$. Because $\Psi_T(\rho)\ge1$ is increasing in $T$,
+\[
+ q\le e-s+I_T<e+(\Psi_T(\rho)-1)s\le\Psi_T(\rho)e\le\Psi_{2K-2}(\rho)e .
+\]
+For $K=2$ this reads $e>q=1/2$, which contradicts $e<1/2$; hence $e_2(\rho)=1/2$. For
+$K\ge3$ it gives $e>1/(2\Psi_{2K-2}(\rho))$ for every scheme, since the right side is
+below $1/4$.
+
+\textit{Construction.} 
+Pooling all states at one type per player induces all-low in the smallest equilibrium and error $1/2$. For $K\ge3$, use $T=2K-2$ types on a path, alternating the two owners, and reserve one low type per player. Put $G$ mass $s$, with $q/\Psi_T(\rho)<s<1/4$, on the first two path types. Such $s$ exists since $\Psi_T(\rho)\ge\Psi_4(\rho)=1+(1+\rho)^2>2$. Put the remaining $G$ and all $C$ on the low tuple.
+
+On path edge $j,j+1$ put mass $x_j$ of $B$. Choose $\lambda\in(0,1)$ so that
+\[
+ x_0=0,\qquad
+ x_j=\lambda(g_j+\rho x_{j-1})\quad(1\le j<T),\qquad
+ g_1=g_2=s,\quad g_j=0\ (j\ge3),\qquad
+ \sum_{j=1}^{T-1}x_j=q.
+\]
+The sum is continuous and strictly increasing from zero to $\Psi_T(\rho)s$ as $\lambda$ goes from zero to one. In path order, each nonterminal type's gain is $(1-\lambda)(g_j+\rho x_{j-1})>0$, and the last type has a positive incoming gain. The low tuple gives both players strict negative gain since its $G$ mass is below its $C$ mass. These actions therefore constitute the unique equilibrium of this scheme. The law has error $s$. Taking $s$ down to $q/\Psi_T(\rho)$ proves the formula and the strict lower bound proves nonattainment.
+\end{proof}
+
+\begin{corollary}[Three accuracy regimes]\label{cor:phase}
+At $0<\rho<1$, the best error converges geometrically to $(1-\rho)/4>0$. At $\rho=1$, it is $1/[2(4K-7)]$ for $K\ge3$. At $\rho>1$, it decreases geometrically at rate $\Theta(\rho^{-2K})$. For $\rho\ge1$ the target lies in the closure: the ordered law that splits the $B$ mass
+equally between the two orders and lists nobody in $G$ and $C$ has
+$S_1=S_2=(\rho-1)/4\ge0$ and satisfies \eqref{eq:low} with equality,
+$\tfrac14-\tfrac14=0$. For $\rho<1$ it does not, since $S_1+S_2=(\rho-1)/2<0$ for every
+lift. At $\rho=1$ Theorem~\ref{thm:linear} gives error $\varepsilon$ with $O(1/\varepsilon)$
+messages, while by Theorem~\ref{thm:exact} error $\varepsilon$ requires
+$K>(7+1/(2\varepsilon))/4$. Thus the linear cardinality rate in Theorem~\ref{thm:linear} is sharp.
+\end{corollary}
+
+\paragraph{Relationship to a known boundary example.}
+Morris, Oyama, and Takahashi \cite[Supplement B.2.7]{mot} use the same three-state architecture with equal state probabilities, a cold-state gain of $-2$, and $\rho=2$ to show that strict sequential obedience need not give exact implementation without a dominance-state atom assigning all players high. Their nonattainment result is qualitative. The same cut proof, with the threshold $1/2$ replaced by the mass $2/3$ of the two other states, gives finite-$K$ infimum $1/[3(3\cdot 2^{2K-4}-2)]$ for their parameters and $K\ge3$: use $q=1/3$, leave the stronger cold-state debit as nonpositive in the lower bound, and use $G$ seed less than $1/3$ in the construction. The critical case $\rho=1$ yields the slower rate, despite a fixed game and a fixed prior. At $\rho<1$ even approximate implementation of the target fails below the positive floor. No case changes the equilibrium concept or allows mistakes in players' best responses.
+
+\paragraph{Why the state matters.}
+In the $\rho=1$ game, three messages per player suffice to match the unconditional target action distribution exactly. Place $G$ mass $1/4$ on the first edge of a four-type path and $B$ masses
+$1/8$, $1/12$, $1/24$ on its three edges, and pool the remaining $B$ mass $1/4$ and all
+of $C$ on the low tuple. The path types activate in order with gain numerators
+$1/8$, $7/24$, $1/24$, $1/24$, and each pooled type has numerator $-1/2$. The induced law gives each unanimous action profile probability one-half, but adopts in the wrong state on some draws.
+
+If a designer is paid one for the intended action in each state and zero otherwise, the total variation error is the designer's loss. This is not an increasing objective in every state. For $K\ge3$ the same frontier applies when a scheme is evaluated at the worst of
+\emph{all} its equilibria, mixed ones included: the loss at the smallest equilibrium is
+a lower bound on the worst loss, and the construction in Theorem~\ref{thm:exact} has a
+unique equilibrium. For small alphabets this can fail. With one message per player the
+only scheme conveys no information; besides the all-low equilibrium it has a mixed
+equilibrium in which each player adopts with probability $\alpha=1/(1+\rho)$, and the
+loss there is $1-\tfrac12[\alpha^2+(1-\alpha)^2]>\tfrac12=e_1(\rho)$. For $K=2$ we leave open whether the frontier applies to the worst equilibrium. This is distinct from a bound on approximation to the optimal value of an arbitrary increasing objective.
+
+\section{When fewer messages suffice}\label{sec:fewer}
+The linear bound covers outcomes arbitrarily close to binding sequential incentive constraints. It can be improved if the ordered target has some fixed positive slack.
+
+\begin{proposition}[Logarithmic bound with strict sequential obedience]\label{prop:tent}
+Suppose that a dominance state exists and that a target that satisfies \eqref{eq:low} has an ordered lift $\pi$ with $S_i(\pi)>0$ for every player who adopts with positive target probability. For this fixed target, an alphabet of order $\log(1/\varepsilon)$ suffices to approximate the full outcome in total variation. More generally, in the proof of Theorem~\ref{thm:linear}, let $A_i$ be player $i$'s total mass of adopting atoms in the residual law $\pi'$ and $\sigma=\min_i S_i(\pi')/A_i$. A bound of order
+\[
+ n+\sigma^{-1}\log(1+\sigma/\varepsilon)
+\]
+suffices, with constants depending only on the game and prior.
+\end{proposition}
+\begin{proof}
+Keep the same mixture and reserved mass $s$. The weights below truncate, on both sides, the geometric offset weights in the proof of Theorem A.1(2) of \cite[Appendix A.1.2]{mot}. Replace the uniform offsets by offsets $z=0,\ldots,2J$ with weights proportional to $r^{\min\{z,2J-z\}}$, where $r=1+\sigma/(4nD)$ and $J\ge n$. Use the ordinary message $t=z+\ell$ with no wrap. At interior $n\le t\le 2J+1$, all ranks that could produce the label have valid offsets. Weights across those offsets differ by at most $r^{n-1}$. If $w_{\min}$ is the smallest of those weights after normalization, the residual gain is bounded below by
+\[
+ w_{\min}\left[S_i(\pi')-D A_i(r^{n-1}-1)\right] >0.
+\]
+To see this, let $w(\cdot)$ be the normalized weights and $\ell_i(\gamma)$ the rank of
+$i$. All predecessors hold earlier labels, so the numerator is at least
+$\sum\pi'(\theta,\gamma)w(t-\ell_i(\gamma))d_i(1_{P_i(\gamma)},\theta)
+\ge w_{\min}S_i(\pi')-(w_{\max}-w_{\min})DA_i$, and $w_{\max}\le r^{n-1}w_{\min}$.
+Indeed $0<\sigma\le D$ and $r^{n-1}-1\le \exp(\sigma/(4D))-1<\sigma/(2D)$. All intended predecessors use earlier labels because there is no wrap. The rank condition is therefore exactly the one used in the ordered payoff sum.
+
+There are $2(n-1)$ boundary labels. Their compatible offsets are within $n-1$ of the ends, so their residual debit is bounded by $D r^{n-1}/Z$, where $Z=\sum_{z=0}^{2J} r^{\min\{z,2J-z\}}$. Allocate reserved good-state mass equally on all-high equal-label tuples at those labels. Choose $Z>2(n-1)D r^{n-1}/(sm)$, so each boundary gain is strictly positive. As $Z\ge(r^J-1)/(r-1)$ and $r^{n-1}\le e^{1/4}$, it is enough to take $J\ge n$ with
+$J>(8nD/\sigma)\log(1+c\,\sigma/\delta)$, $c=e^{1/4}(n-1)D/(npm^2)$, because
+$\log r\ge\sigma/(8nD)$; this is of order $n+\sigma^{-1}\log(1+\sigma/\delta)$. The
+argument uses only $0<\sigma\le\min_iS_i(\pi')/A_i$, so $\sigma$ may be replaced by any
+positive lower bound. The pooled low labels are unaffected and the outcome still projects exactly to $\pi_\delta$.
+
+If $\pi$ is strictly obedient in the stated sequential sense, let $\sigma_0>0$ be its smallest positive sequential margin divided by active mass, or any positive constant if no player is active in $\pi$. At each player the residual sequential numerator is at least $(1-\delta)\sigma_0 P_i+\delta pm/2$, where $P_i$ is that player's active mass in $\pi$. Its residual active mass is at most $(1-\delta)P_i+\delta$. Consequently $\sigma\ge\min\{\sigma_0,pm/2\}$ independently of $\delta$, giving the logarithmic bound.
+\end{proof}
+
+\begin{proposition}[An obstruction to bounded alphabets for strict targets]\label{prop:obst}
+Assume every player has strictly negative gain against all-low in every state other than $g$. Fix a target with positive adoption probability overall and no adoption in $g$. Any finite scheme approximating this target to error $\varepsilon$ requires order $\log(1/\varepsilon)$ messages per player. If moreover $\mu(g)>0$ and the target satisfies the hypotheses of Proposition~\ref{prop:tent}, this order is exact; the three-state game with $\rho>1$ is an instance.
+\end{proposition}
+\begin{proof}
+Let $\eta>0$ be a lower bound on the magnitude of the negative all-low gains outside $g$. In an approximating scheme, let $E_g$ be the event that $g$ occurs and some final type adopts. Its probability is at most $\varepsilon$. Let $U_r$ be the union of the realization events for the first $r$ adopting types in a legal order. When a new type of player $i$ activates, let $R$ be its realization event. At a point of
+$R$ outside $U_r\cup E_g$ the state is not $g$, because the new type is a final adopter
+and the point is not in $E_g$; and every opponent's realized type is outside the first
+$r$ types, hence inactive at that moment. The gain there is $d_i(0_{-i},\theta)\le-\eta$.
+On $R\cap(U_r\cup E_g)$ the gain is at most $D$. Strict profitability gives
+$\eta\Pr(R\setminus(U_r\cup E_g))<D\Pr(U_r\cup E_g)$, hence
+\[
+ \Pr(U_{r+1}\cup E_g)\le (1+D/\eta)\Pr(U_r\cup E_g).
+\]
+With $U_0=\emptyset$, $\Pr(E_g)\le\varepsilon$ and at most $nK$ adopting types, the event
+that somebody adopts has probability at most $(1+D/\eta)^{nK}\varepsilon$. It is at least
+$\alpha-\varepsilon$, where $\alpha>0$ is the adoption probability of the target. Hence
+$K\ge\log((\alpha-\varepsilon)/\varepsilon)/(n\log(1+D/\eta))$.
+\end{proof}
+
+\paragraph{Sharp dependence on the incentive margin.}
+In the three-state family with $1\leq\rho\leq2$, the largest minimum conditional sequential margin over ordered lifts is $\sigma_0=(\rho-1)/2$: the two activation orders split the bad-state debit and credit equally, and the two players' margins always average to this value. For $\tau=\rho-1>0$,
+\[
+ \Psi_T(\rho)=\frac{(2+\tau)(1+\tau)^{T-2}-2}{\tau}.
+\]
+Inverting Theorem~\ref{thm:exact} therefore gives, uniformly for $0\leq\tau\leq1$ and small $\varepsilon$, the minimal alphabet size
+\[
+ \Theta\!\left(1+\frac{\log(1+\tau/\varepsilon)}{\tau}\right),
+\]
+with the quotient interpreted as $1/\varepsilon$ at $\tau=0$. For $\tau>0$ this follows by taking logarithms and using $\log(1+\tau)=\Theta(\tau)$ on this interval; the strict inequality at the unattained frontier changes the integer threshold by at most an additive constant. Thus the dependence on slack in Proposition~\ref{prop:tent} cannot in general be improved, even for a fixed prior and two players.
+
+\section{Finite tests at a specified message cap}\label{sec:tests}
+At a fixed $K$ the target-distance problem reduces to finitely many linear programs. For a chosen assignment of labels to high or low and a fixed order of high labels, use variables for the masses on states and label tuples. Impose the prior, a positive marginal mass for each used label, strictly positive unconditional activation gains for the high labels, and weakly nonpositive final gains for the low labels. The outcome law is affine in these variables. Testing strict feasibility amounts to maximizing a common slack in the strict inequalities. If the chart passes, its closure is the set obtained by weakening its strict inequalities: any point of the weak chart can be mixed with a strict witness in the same chart. A chart that does not pass must be discarded. We can minimize total variation in each closed chart by linear programming, or test exact attainment by imposing the target and then testing strict feasibility.
+
+For two players there are only order $K$ charts to check, because consecutive activating labels of the same player can be merged. At each merged block the opponent's earlier activation set is unchanged, so the positive gains add. Later opponents see the same effective behavior under the coarsened labels. Each player's low types can also be pooled, averaging their final nonpositive gains. Thus only the starting side, an alternating length, and flags indicating the presence of a low label for each player need to be enumerated. The variables and constraints in each linear program are polynomial in $K$ and the explicit game description. This is an algorithm for a specified cap, not a claim of polynomial dependence on the binary encoding of $K$ or a bound for computing its minimum in games with more players.
+
+\section{Conclusion}
+Matching a complete outcome can be harder than getting players to adopt often. With a dominance state, a linear message budget suffices uniformly over limiting outcomes and is sometimes necessary. With a strict ordered lift, a thinner budget suffices. In the three-state game, the exact frontier identifies when finite messages leave a permanent error, when error shrinks only in proportion to alphabet size, and when it decays geometrically. Extending the sharp rate to a general monotone-objective value problem remains separate from these results.
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Astra~6.2 (OpenAI) and Claude Fable~5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the main results, their proofs, the first programs and the first draft were obtained with Astra~6.2; Claude Fable~5.2 was used for the independent checks described below and for the corrections that came out of them. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Theorems~\ref{thm:linear} and~\ref{thm:exact}, Corollary~\ref{cor:phase}, Propositions~\ref{prop:tent} and~\ref{prop:obst}, the margin paragraph of Section~\ref{sec:fewer} and the reduction to linear programs in Section~\ref{sec:tests} are proved in the text; the proofs contain no computer-assisted step. Quoted and not proved here: the characterization of the closure by Morris, Oyama, and Takahashi \cite{mot}, used only in the remark after Theorem~\ref{thm:linear}, and the results of the other works discussed in Section~\ref{sec:lit}. Every proof was derived again in a separate AI-assisted check. The exact error of Theorem~\ref{thm:exact} was recomputed by exact linear programs over all activation patterns (251 of them at $K=4$) for $K=1$ to $4$ at $\rho=1/3,1,2,5/2$, for $K=2$ to $4$ at $\rho=1/2$, and for the boundary example of Section~\ref{sec:exact}; it agreed with the formula in every case, and the infimum was not attained for $K\ge3$. The constructions were rebuilt in exact rational arithmetic: the path scheme of Theorem~\ref{thm:exact} in 120 instances ($K=3$ to $12$, six values of $\rho$, both priors), each with a unique equilibrium and error exactly $s$; the cyclic scheme of Theorem~\ref{thm:linear} in 120 cases (40 random games with two or three players and two to four states, three values of $\delta$) and in 34 further random games, 13 of them with a binding sequential constraint; and the tapered scheme of Proposition~\ref{prop:tent} in 18 random instances. No case failed. Each reference was checked against the record of its publisher or registry. Of Morris, Oyama, and Takahashi we read the published article (Sections 1.1, 1.2, 3.1, 3.2 and 6.5, Appendices A.1 and A.2.1) and the supplement (Sections B.2.4 to B.2.7); of Li, Song, and Zhao, the working-paper version; the descriptions of the other works were checked against their abstracts. A keyword search of arXiv, the web and GitHub on 11 December 2026 found no earlier bound on the number of messages for smallest-equilibrium implementation.
+
+\textbf{Limits:} Actions are binary, the games are supermodular and finite, and schemes have finitely many messages. The upper bound needs a dominance state of positive probability, and its constant $C$ depends on the game and the prior. The lower bound is proved for one family of two-player, three-state games and concerns reproducing the full law of states and actions, not optimizing a designer's objective. The frontier bounds the worst of all equilibria only for $K\ge3$. The linear programs cover alphabets of at most four messages; larger alphabets rest on the proof alone. The checks share the limits of AI-assisted checking, and the results have not yet been peer reviewed.
+
+{\sloppy\textbf{Programs and saved outputs:} The four programs are written in Python~3 and are at \url{https://github.com/tatashbar/private-messages-coordination-sharp-rate}, in the folder \texttt{code}. They use the standard library and exact rational arithmetic; \texttt{lower\_bound\_lp.py} uses scipy, if it is installed, only for an optional floating-point cross-check. \texttt{check\_constructions.py} (about 2 seconds) builds the path scheme of Theorem~\ref{thm:exact} in 100 instances, the example on unconditional action laws in Section~\ref{sec:exact}, and two cyclic and two tapered schemes, computing the smallest equilibrium directly from the joint type distribution. \texttt{path\_frontier.py} (about 6 seconds) checks the path scheme in 120 instances, including uniqueness of the equilibrium, and the closed forms of Corollary~\ref{cor:phase} and Section~\ref{sec:exact}. \texttt{lower\_bound\_lp.py} (about 14 minutes) solves the exact linear programs over all activation patterns for $K=2,3,4$. \texttt{cyclic\_random.py} (about 6 minutes with the argument 40) checks the cyclic scheme of Theorem~\ref{thm:linear} on random games. The file \texttt{code/README.md} gives the command of each program and what it does not check; the saved outputs are in \texttt{code/outputs}. The proofs establish the bounds; the programs reproduce concrete instances of the constructions and of the frontier.\par}
+
+\begin{thebibliography}{99}
+\bibitem{bm} Bergemann, D., and S. Morris (2016). Bayes Correlated Equilibrium and the Comparison of Information Structures in Games. \emph{Theoretical Economics} 11(2), 487--522. \href{https://doi.org/10.3982/TE1808}{doi:10.3982/TE1808}.
+\bibitem{mpt} Mathevet, L., J. Perego, and I. Taneva (2020). On Information Design in Games. \emph{Journal of Political Economy} 128(4), 1370--1404. \href{https://doi.org/10.1086/705332}{doi:10.1086/705332}.
+\bibitem{hoshino} Hoshino, T. (2022). Multi-Agent Persuasion: Leveraging Strategic Uncertainty. \emph{International Economic Review} 63(2), 755--776. \href{https://doi.org/10.1111/iere.12546}{doi:10.1111/iere.12546}.
+\bibitem{mot} Morris, S., D. Oyama, and S. Takahashi (2024). Implementation via Information Design in Binary-Action Supermodular Games. \emph{Econometrica} 92(3), 775--813. \href{https://doi.org/10.3982/ECTA19149}{doi:10.3982/ECTA19149}. \href{https://www.oyama.e.u-tokyo.ac.jp/papers/MorrisOyamaTakahashiEcta24supp.pdf}{Supplement}.
+\bibitem{km} Kajii, A., and S. Morris (1997). The Robustness of Equilibria to Incomplete Information. \emph{Econometrica} 65(6), 1283--1309. \href{https://doi.org/10.2307/2171737}{doi:10.2307/2171737}.
+\bibitem{ot} Oyama, D., and S. Takahashi (2020). Generalized Belief Operator and Robustness in Binary-Action Supermodular Games. \emph{Econometrica} 88(2), 693--726. \href{https://doi.org/10.3982/ECTA17237}{doi:10.3982/ECTA17237}.
+\bibitem{lsz} Li, F., Y. Song, and M. Zhao (2023). Global Manipulation by Local Obfuscation. \emph{Journal of Economic Theory} 207, 105575. \href{https://doi.org/10.1016/j.jet.2022.105575}{doi:10.1016/j.jet.2022.105575}.
+\end{thebibliography}
+\end{document}
